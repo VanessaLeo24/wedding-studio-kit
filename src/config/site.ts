@@ -8,5 +8,12 @@ export const siteConfig = {
   contact: {
     whatsapp: "",
   },
+  hero: {
+    eyebrow: "Celebrating love, your way",
+    heading: "A celebration",
+    headingAccent: "uniquely yours.",
+    image: "/images/wedding-asset(3).jpg",
+    imageAlt: "An intimate wedding celebration.",
+  },
   isDemo: true,
 } as const;

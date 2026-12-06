@@ -1,61 +1,125 @@
+import { Navbar } from "@/components/layout/navbar";
+import { Container } from "@/components/layout/container";
+import { Hero } from "@/components/sections/hero";
+
 import { siteConfig } from "@/config/site";
 import { weddingPackages } from "@/data/packages";
 import { getPricingLabel } from "@/lib/pricing";
 
 export default function HomePage() {
   return (
-    <main className="min-h-screen bg-[#faf7f2] px-6 py-16 text-[#302b26]">
-      <div className="mx-auto max-w-6xl">
-        {siteConfig.isDemo && <p className="mb-6 text-center text-xs uppercase tracking-widest">Concept Website - demonstration only</p>}
+    <>
+      {siteConfig.isDemo && (
+        <p
+          className="
+            bg-brand-primary px-4 py-2
+            text-center text-xs
+            text-brand-on-primary
+          "
+        >
+          Concept website — demonstration only
+        </p>
+      )}
 
-        <header className="mb-16 text-center">
-          <p className="mb-4 text-sm uppercase tracking-widest">Wedding planning & organizing</p>
+      <Navbar />
 
-          <h1 className="font-serif text-4xl md:text-6xl">{siteConfig.name}</h1>
+      <main>
+        <Hero />
 
-          <p className="mt-4 text-lg">{siteConfig.tagline}</p>
-        </header>
+        <section
+          id="packages"
+          aria-labelledby="packages-heading"
+          className="
+            bg-brand-surface
+            py-[var(--section-spacing)]
+          "
+        >
+          <Container>
+            <header className="mb-12 text-center">
+              <p
+                className="
+                  mb-4 text-xs uppercase
+                  tracking-[0.2em] text-brand-muted
+                "
+              >
+                Celebrate your way
+              </p>
 
-        <section aria-labelledby="packages-heading">
-          <h2 id="packages-heading" className="mb-8 font-serif text-3xl">
-            Our wedding packages
-          </h2>
+              <h2
+                id="packages-heading"
+                className="
+                  font-display text-4xl
+                  font-medium md:text-5xl
+                "
+              >
+                Beautiful beginnings.
+              </h2>
 
-          <div className="grid gap-6 md:grid-cols-3">
+              <p className="mt-4 text-brand-muted">Discover our wedding packages.</p>
+            </header>
+
             {weddingPackages.length === 0 ? (
-              <div className="rounded-xl border p-8 text-center">
-                <h3 className="font-serif text-2xl">Every wedding is unique.</h3>
+              <div className="py-12 text-center">
+                <h3 className="font-display text-3xl">Every wedding is unique.</h3>
 
-                <p className="mt-3 text-sm">Our wedding packages are tailored to your needs.</p>
+                <p className="mt-3 text-brand-muted">Our wedding packages are tailored to your needs.</p>
               </div>
             ) : (
               <div className="grid gap-6 md:grid-cols-3">
                 {weddingPackages.map((item) => (
-                  <article key={item.id} className="rounded-xl border border-[#ded6ca] bg-white p-6">
-                    {item.featured && <p className="mb-3 text-xs uppercase tracking-wide">Featured package</p>}
+                  <article
+                    key={item.id}
+                    className="
+                      border border-brand-border
+                      bg-brand-background p-6 lg:p-8
+                    "
+                  >
+                    <p
+                      className="
+                        mb-4 min-h-5 text-xs uppercase
+                        tracking-widest text-brand-muted
+                      "
+                    >
+                      {item.featured ? "Featured package" : ""}
+                    </p>
 
-                    <h3 className="font-serif text-2xl">{item.name}</h3>
+                    <h3 className="font-display text-3xl">{item.name}</h3>
 
-                    <p className="mt-3 text-sm text-[#625a50]">{item.description}</p>
+                    <p className="mt-3 text-sm text-brand-muted">{item.description}</p>
 
-                    <p className="my-5 text-xl font-semibold">{getPricingLabel(item.pricing)}</p>
+                    <p
+                      lang="id"
+                      className="
+                        my-6 text-lg font-medium
+                        text-brand-primary
+                      "
+                    >
+                      {getPricingLabel(item.pricing)}
+                    </p>
 
-                    <p className="text-sm">Up to {item.guestCapacity} guests</p>
+                    <div className="space-y-1 border-y border-brand-border py-4 text-sm">
+                      <p>Up to {item.guestCapacity} guests</p>
+                      <p>{item.durationHours} hours</p>
+                    </div>
 
-                    <p className="mt-1 text-sm">{item.durationHours} hours</p>
+                    <ul className="mt-6 space-y-3 text-sm">
+                      {item.features.map((feature, index) => (
+                        <li key={`${feature}-${index}`} className="flex gap-3">
+                          <span aria-hidden="true" className="text-brand-primary">
+                            ✓
+                          </span>
 
-                    <ul className="mt-6 list-disc space-y-2 pl-5 text-sm">
-                      {item.features.map((feature) => (
-                        <li key={feature}>{feature}</li>
+                          {feature}
+                        </li>
                       ))}
                     </ul>
                   </article>
                 ))}
               </div>
             )}
-          </div>
+          </Container>
         </section>
-      </div>
-    </main>
+      </main>
+    </>
   );
 }
