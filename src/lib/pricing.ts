@@ -7,8 +7,12 @@ const currencyFormatter = new Intl.NumberFormat(siteConfig.locale, {
   maximumFractionDigits: 0,
 });
 
+export function isValidPrice(amount: number): boolean {
+  return Number.isFinite(amount) && amount > 0;
+}
+
 export function formatPrice(amount: number): string {
-  if (!Number.isFinite(amount) || amount <= 0) {
+  if (!isValidPrice(amount)) {
     throw new Error("Package price must be a positive number.");
   }
 

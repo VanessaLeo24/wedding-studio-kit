@@ -22,27 +22,37 @@ export default function HomePage() {
           </h2>
 
           <div className="grid gap-6 md:grid-cols-3">
-            {weddingPackages.map((item) => (
-              <article key={item.id} className="rounded-xl border border-[#ded6ca] bg-white p-6">
-                {item.featured && <p className="mb-3 text-xs uppercase tracking-wide">Featured package</p>}
+            {weddingPackages.length === 0 ? (
+              <div className="rounded-xl border p-8 text-center">
+                <h3 className="font-serif text-2xl">Every wedding is unique.</h3>
 
-                <h3 className="font-serif text-2xl">{item.name}</h3>
+                <p className="mt-3 text-sm">Our wedding packages are tailored to your needs.</p>
+              </div>
+            ) : (
+              <div className="grid gap-6 md:grid-cols-3">
+                {weddingPackages.map((item) => (
+                  <article key={item.id} className="rounded-xl border border-[#ded6ca] bg-white p-6">
+                    {item.featured && <p className="mb-3 text-xs uppercase tracking-wide">Featured package</p>}
 
-                <p className="mt-3 text-sm text-[#625a50]">{item.description}</p>
+                    <h3 className="font-serif text-2xl">{item.name}</h3>
 
-                <p className="my-5 text-xl font-semibold">{getPricingLabel(item.pricing)}</p>
+                    <p className="mt-3 text-sm text-[#625a50]">{item.description}</p>
 
-                <p className="text-sm">Up to {item.guestCapacity} guests</p>
+                    <p className="my-5 text-xl font-semibold">{getPricingLabel(item.pricing)}</p>
 
-                <p className="mt-1 text-sm">{item.durationHours} hours</p>
+                    <p className="text-sm">Up to {item.guestCapacity} guests</p>
 
-                <ul className="mt-6 list-disc space-y-2 pl-5 text-sm">
-                  {item.features.map((feature) => (
-                    <li key={feature}>{feature}</li>
-                  ))}
-                </ul>
-              </article>
-            ))}
+                    <p className="mt-1 text-sm">{item.durationHours} hours</p>
+
+                    <ul className="mt-6 list-disc space-y-2 pl-5 text-sm">
+                      {item.features.map((feature) => (
+                        <li key={feature}>{feature}</li>
+                      ))}
+                    </ul>
+                  </article>
+                ))}
+              </div>
+            )}
           </div>
         </section>
       </div>
