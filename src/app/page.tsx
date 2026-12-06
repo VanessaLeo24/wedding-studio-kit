@@ -2,6 +2,11 @@ import { Navbar } from "@/components/layout/navbar";
 import { Container } from "@/components/layout/container";
 import { Hero } from "@/components/sections/hero";
 
+import { Introduction } from "@/components/sections/introduction";
+import { Services } from "@/components/sections/services";
+import { PlanningProcess } from "@/components/sections/planning-process";
+import { SectionHeading } from "@/components/ui/section-heading";
+
 import { siteConfig } from "@/config/site";
 import { weddingPackages } from "@/data/packages";
 import { getPricingLabel } from "@/lib/pricing";
@@ -25,6 +30,9 @@ export default function HomePage() {
 
       <main>
         <Hero />
+        <Introduction />
+        <Services />
+        <PlanningProcess />
 
         <section
           id="packages"
@@ -36,26 +44,7 @@ export default function HomePage() {
         >
           <Container>
             <header className="mb-12 text-center">
-              <p
-                className="
-                  mb-4 text-xs uppercase
-                  tracking-[0.2em] text-brand-muted
-                "
-              >
-                Celebrate your way
-              </p>
-
-              <h2
-                id="packages-heading"
-                className="
-                  font-display text-4xl
-                  font-medium md:text-5xl
-                "
-              >
-                Beautiful beginnings.
-              </h2>
-
-              <p className="mt-4 text-brand-muted">Discover our wedding packages.</p>
+              <SectionHeading id="packages-heading" eyebrow="Celebrate your way" title="Beautiful beginnings." description="Discover our wedding packages."></SectionHeading>
             </header>
 
             {weddingPackages.length === 0 ? (

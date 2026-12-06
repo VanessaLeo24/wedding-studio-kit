@@ -2,9 +2,18 @@ import Link from "next/link";
 
 import { siteConfig } from "@/config/site";
 import { Container } from "./container";
+import { weddingServices } from "@/data/services";
 
 const navigation = [
   { label: "Home", href: "/" },
+  ...(weddingServices.length > 0
+    ? [
+        {
+          label: "Services",
+          href: "/#services",
+        },
+      ]
+    : []),
   { label: "Packages", href: "/#packages" },
 ];
 
@@ -25,7 +34,7 @@ export function Navbar() {
         </Link>
 
         <nav aria-label="Main navigation">
-          <ul className="flex items-center gap-6">
+          <ul className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
             {navigation.map((item) => (
               <li key={item.href}>
                 <Link
